@@ -50,5 +50,5 @@ Plataforma web interna orientada a la centralización, digitalización y procesa
 ## 🛠️ Stack Tecnológico Proyectado
 * **Frontend:** Next.js (React) + TypeScript, Tailwind CSS
 * **Backend:** Node.js (Express + TypeScript, Prisma ORM) – Arquitectura REST
-* **Base de Datos:** Relacional (PostgreSQL en Supabase), sin ETL ni Data Warehouse
+* **Base de Datos:** Relacional (PostgreSQL en Supabase) 
 * **IA:** Google Gemini vía API (JSON estructurado)
