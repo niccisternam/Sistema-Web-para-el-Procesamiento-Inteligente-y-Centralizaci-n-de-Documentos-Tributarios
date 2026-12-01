@@ -2,6 +2,7 @@ import type { DatoWidget } from "@/api/dashboard.api";
 import { clp, numero } from "./dashboardFormat";
 
 export function ResumenMontos({ fila, titulo = "Total de compras" }: { fila: DatoWidget; titulo?: string }) {
+  const documentos = numero(fila.documentos);
   return (
     <article className="relative overflow-hidden rounded-2xl bg-[#162a43] p-6 text-white sm:p-7 lg:col-span-8">
       <div aria-hidden="true" className="absolute -right-16 -top-24 h-64 w-64 rounded-full border border-white/10" />
@@ -13,7 +14,7 @@ export function ResumenMontos({ fila, titulo = "Total de compras" }: { fila: Dat
             <p className="mt-1 text-sm text-blue-100/75">Suma de documentos confirmados</p>
           </div>
           <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-xs font-medium text-blue-100">
-            {numero(fila.documentos)} documentos
+            {documentos} {documentos === 1 ? "documento" : "documentos"}
           </span>
         </div>
         <p className="mt-7 text-4xl font-semibold tracking-tight sm:text-5xl">{clp(fila.total)}</p>
@@ -74,7 +75,9 @@ export function Ajustes({ filas }: { filas: DatoWidget[] }) {
                 </span>
                 <div className="min-w-0">
                   <p className="text-sm font-semibold text-slate-800">{String(fila.tipo ?? "Ajuste")}</p>
-                  <p className="mt-0.5 text-xs text-slate-500">Por línea · {numero(fila.registros)} registros</p>
+                  <p className="mt-0.5 text-xs text-slate-500">
+                    Por línea · {numero(fila.registros)} {numero(fila.registros) === 1 ? "registro" : "registros"}
+                  </p>
                 </div>
               </div>
               <span className="shrink-0 text-sm font-bold tabular-nums text-slate-900">{clp(fila.total)}</span>

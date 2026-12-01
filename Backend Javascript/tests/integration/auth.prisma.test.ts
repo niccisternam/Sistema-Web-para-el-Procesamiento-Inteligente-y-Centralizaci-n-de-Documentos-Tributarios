@@ -80,7 +80,7 @@ databaseDescribe("AuthService with Prisma and Supabase", () => {
             nombre: "Usuario",
             apellido: "Integración",
             correo: email,
-            passwordHash: await hashPassword("InicialSegura123!"),
+            passwordHash: await hashPassword("InicialSegura1!"),
             rol: "USUARIO",
             estado: "ACTIVO",
             debeCambiarPassword: false,
@@ -103,7 +103,7 @@ databaseDescribe("AuthService with Prisma and Supabase", () => {
   it("persists login and recovery codes without plaintext and completes both flows", async () => {
     const login = await service.login({
       correo: email,
-      password: "InicialSegura123!",
+      password: "InicialSegura1!",
     });
     expect(login.estado).toBe("CODIGO_REQUERIDO");
     if (login.estado !== "CODIGO_REQUERIDO")
@@ -147,7 +147,7 @@ databaseDescribe("AuthService with Prisma and Supabase", () => {
 
     await service.resetPassword(
       "supabase-integration-recovery-token-xyz-12345",
-      "RecuperadaSegura123!",
+      "Recuperada123!A",
     );
 
     const updatedTokenRecord = await prisma.tokenSeguridad.findUniqueOrThrow({
@@ -160,7 +160,7 @@ databaseDescribe("AuthService with Prisma and Supabase", () => {
       where: { idUsuario: userId },
     });
     expect(
-      await verifyPassword("RecuperadaSegura123!", updated.passwordHash),
+      await verifyPassword("Recuperada123!A", updated.passwordHash),
     ).toBe(true);
     expect(
       await prisma.sesionUsuario.count({

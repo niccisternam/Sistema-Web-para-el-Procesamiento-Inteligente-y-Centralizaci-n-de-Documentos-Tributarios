@@ -133,7 +133,7 @@ export function DashboardPanel({ idNotebook }: { idNotebook: string }) {
         <div>
           <h2 className="text-2xl font-semibold tracking-tight text-[#162a43]">Resumen del notebook</h2>
           <p className="mt-1.5 max-w-xl text-sm leading-6 text-slate-600">
-            Compras confirmadas, proveedores y pagos pendientes en un solo vistazo.
+            {textos.subtitulo}
           </p>
         </div>
         <div className="flex items-center gap-3">

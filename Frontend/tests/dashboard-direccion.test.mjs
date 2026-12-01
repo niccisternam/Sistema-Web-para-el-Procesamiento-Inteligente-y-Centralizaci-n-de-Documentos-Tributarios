@@ -19,3 +19,11 @@ test("los títulos cambian según la dirección: compras/proveedores, ventas/cli
   assert.equal(TEXTOS_DIRECCION.VENTA.contrapartes, "Principales clientes");
   assert.equal(TEXTOS_DIRECCION.VENTA.total, "Total de ventas");
 });
+
+test("subtítulos y etiquetas accesibles cambian según la dirección", () => {
+  assert.match(TEXTOS_DIRECCION.COMPRA.subtitulo, /^Compras confirmadas/);
+  assert.match(TEXTOS_DIRECCION.VENTA.subtitulo, /^Ventas confirmadas/);
+  assert.equal(TEXTOS_DIRECCION.COMPRA.ariaMensual, "Compras mensuales");
+  assert.equal(TEXTOS_DIRECCION.VENTA.ariaMensual, "Ventas mensuales");
+  assert.equal(TEXTOS_DIRECCION.TODAS.ariaMensual, "Compras y ventas mensuales");
+});

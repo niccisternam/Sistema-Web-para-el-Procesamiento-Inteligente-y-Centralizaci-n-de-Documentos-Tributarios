@@ -1078,8 +1078,8 @@ describe("verification codes and authentication", () => {
       .post("/api/v1/auth/reset-password")
       .set("Authorization", `Bearer ${rawToken}`)
       .send({
-        nuevaPassword: "NuevaPassword123!",
-        confirmarPassword: "NuevaPassword123!",
+        nuevaPassword: "NuevaClave123!",
+        confirmarPassword: "NuevaClave123!",
       });
 
     const refreshAttempt = await request(app)
@@ -1118,8 +1118,8 @@ describe("verification codes and authentication", () => {
       .post("/api/v1/auth/reset-password")
       .set("Authorization", `Bearer ${rawToken}`)
       .send({
-        nuevaPassword: "NuevaPassword123!",
-        confirmarPassword: "NuevaPassword123!",
+        nuevaPassword: "NuevaClave123!",
+        confirmarPassword: "NuevaClave123!",
       });
 
     expect(resetResponse.status).toBe(403);
@@ -1138,8 +1138,8 @@ describe("verification codes and authentication", () => {
       .post("/api/v1/auth/reset-password")
       .set("Authorization", `Bearer ${rawToken}`)
       .send({
-        nuevaPassword: "NuevaPassword123!",
-        confirmarPassword: "NuevaPassword123!",
+        nuevaPassword: "NuevaClave123!",
+        confirmarPassword: "NuevaClave123!",
       });
 
     expect(response.status).toBe(200);

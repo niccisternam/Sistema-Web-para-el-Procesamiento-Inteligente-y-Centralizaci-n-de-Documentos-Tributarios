@@ -1,8 +1,18 @@
-import type { DatoWidget } from "@/api/dashboard.api";
+import type { DatoWidget, Direccion } from "@/api/dashboard.api";
+import { TEXTOS_DIRECCION } from "../direccion";
 import { etiquetaRango, mesesDelRango, type RangoMeses } from "../periodos";
 import { clp, clpCompacto, numero } from "./dashboardFormat";
 
-export function TendenciaMensual({ filas, rango }: { filas: DatoWidget[]; rango: RangoMeses | null }) {
+export function TendenciaMensual({
+  filas,
+  rango,
+  direccion,
+}: {
+  filas: DatoWidget[];
+  rango: RangoMeses | null;
+  direccion: Direccion;
+}) {
+  const textos = TEXTOS_DIRECCION[direccion];
   // Con un periodo activo se muestran todos sus meses, incluidos los que no tienen compras.
   const periodos = rango
     ? (() => {
@@ -12,7 +22,15 @@ export function TendenciaMensual({ filas, rango }: { filas: DatoWidget[]; rango:
         );
       })()
     : filas.slice(-12);
-  if (!periodos.length) return <p className="py-8 text-center text-sm text-slate-500">Aún no hay compras por periodo.</p>;
+  if (!periodos.length) {
+    const sinDatos =
+      direccion === "VENTA"
+        ? "Aún no hay ventas por periodo."
+        : direccion === "TODAS"
+          ? "Aún no hay compras ni ventas por periodo."
+          : "Aún no hay compras por periodo.";
+    return <p className="py-8 text-center text-sm text-slate-500">{sinDatos}</p>;
+  }
 
   const alto = 250;
   const margen = { arriba: 14, derecha: 12, abajo: 38, izquierda: 58 };
@@ -31,7 +49,7 @@ export function TendenciaMensual({ filas, rango }: { filas: DatoWidget[]; rango:
         <svg
           viewBox={`0 0 ${ancho} ${alto}`}
           role="img"
-          aria-label={rango ? `Compras mensuales de ${etiquetaRango(rango)}` : `Compras mensuales de los últimos ${periodos.length} periodos`}
+          aria-label={rango ? `${textos.ariaMensual} de ${etiquetaRango(rango)}` : `${textos.ariaMensual} de los últimos ${periodos.length} ${periodos.length === 1 ? "periodo" : "periodos"}`}
           className="h-auto w-full overflow-visible"
         >
           <desc>Gráfico de barras verticales con el total confirmado por mes de emisión.</desc>
@@ -75,7 +93,7 @@ export function TendenciaMensual({ filas, rango }: { filas: DatoWidget[]; rango:
                   style={{ animationDelay: `${index * 45}ms` }}
                   fill={index === periodos.length - 1 ? "#0f766e" : "#416fc0"}
                 >
-                  <title>{`${mes}: ${clp(valor)} · ${numero(fila.documentos)} documentos`}</title>
+                  <title>{`${mes}: ${clp(valor)} · ${numero(fila.documentos)} ${numero(fila.documentos) === 1 ? "documento" : "documentos"}`}</title>
                 </rect>
                 {periodos.length <= 6 && (
                   <text
@@ -98,7 +116,11 @@ export function TendenciaMensual({ filas, rango }: { filas: DatoWidget[]; rango:
         </svg>
       </figure>
       <p className="mt-2 text-right text-xs text-slate-500">
-        {rango ? `Periodo: ${etiquetaRango(rango)}` : `Últimos ${periodos.length} periodos con compras`}
+        {rango
+          ? `Periodo: ${etiquetaRango(rango)}`
+          : `Últimos ${periodos.length} ${periodos.length === 1 ? "periodo" : "periodos"} ${
+              direccion === "VENTA" ? "con ventas" : direccion === "TODAS" ? "con movimientos" : "con compras"
+            }`}
       </p>
     </div>
   );

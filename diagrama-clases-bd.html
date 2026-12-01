@@ -78,25 +78,25 @@
         -EstadoUsuario estado
         -Boolean debeCambiarPassword
         -Int intentosFallidos
-        -DateTime? bloqueadoHasta
-        -DateTime? passwordChangedAt
-        -DateTime? correoVerificadoAt
+        -DateTime bloqueadoHasta
+        -DateTime passwordChangedAt
+        -DateTime correoVerificadoAt
         -DateTime createdAt
         -DateTime updatedAt
     }
     class SolicitudCuenta {
         -String idSolicitud PK
         -String rutEmpresa
-        -String? razonSocial
+        -String razonSocial
         -String rutUsuario
         -String nombre
         -String apellido
         -String correo
-        -String? descripcion
+        -String descripcion
         -EstadoSolicitud estado
-        -String? revisadaPorId FK
-        -DateTime? fechaRevision
-        -String? motivoRechazo
+        -String revisadaPorId FK
+        -DateTime fechaRevision
+        -String motivoRechazo
         -DateTime createdAt
         -DateTime updatedAt
     }
@@ -108,7 +108,7 @@
         -DateTime createdAt
         -DateTime ultimaActividadAt
         -DateTime expiresAt
-        -DateTime? revokedAt
+        -DateTime revokedAt
     }
     class TokenSeguridad {
         -String idToken PK
@@ -118,18 +118,18 @@
         -Int cantidadIntentos
         -DateTime createdAt
         -DateTime expiresAt
-        -DateTime? usedAt
-        -DateTime? revokedAt
+        -DateTime usedAt
+        -DateTime revokedAt
     }
     class EventoSeguridad {
         -String idEvento PK
-        -String? idUsuario FK
+        -String idUsuario FK
         -TipoEventoSeguridad tipoEvento
-        -String? identificador
+        -String identificador
         -Boolean exitoso
-        -String? motivoFallo
-        -String? direccionIpHash
-        -String? userAgent
+        -String motivoFallo
+        -String direccionIpHash
+        -String userAgent
         -DateTime createdAt
     }
     class Notebook {
@@ -137,9 +137,9 @@
         -String idEmpresa FK
         -String creadoPorId FK
         -String nombre
-        -String? descripcion
-        -String? icono
-        -Json? paletaColores
+        -String descripcion
+        -String icono
+        -Json paletaColores
         -DateTime createdAt
         -DateTime updatedAt
     }
@@ -152,8 +152,8 @@
         -Int cantidadProcesados
         -Int cantidadErrores
         -DateTime createdAt
-        -DateTime? procesamientoInicio
-        -DateTime? procesamientoFin
+        -DateTime procesamientoInicio
+        -DateTime procesamientoFin
     }
     class Documento {
         -String idDocumento PK
@@ -165,7 +165,7 @@
         -EstadoDocumento estado
         -DireccionDocumento direccion
         -DateTime createdAt
-        -DateTime? confirmadoAt
+        -DateTime confirmadoAt
     }
     class ArchivoPDF {
         -String idArchivo PK
@@ -173,7 +173,7 @@
         -String nombreOriginal
         -String tipoMime
         -BigInt tamanoBytes
-        -String? hashArchivo
+        -String hashArchivo
         -String storageKey
         -DateTime createdAt
     }
@@ -182,69 +182,69 @@
         -String idDocumento FK
         -Int numeroIntento
         -DateTime inicioAt
-        -DateTime? finAt
-        -Json? validacionPdf
-        -String? errorCodigo
-        -String? errorMensaje
-        -String? correlacion
+        -DateTime finAt
+        -Json validacionPdf
+        -String errorCodigo
+        -String errorMensaje
+        -String correlacion
     }
     class ResultadoExtraccion {
         -String idResultado PK
         -String idDocumento FK
         -String idIntento FK
-        -String? tipoDocumento
+        -String tipoDocumento
         -EstadoExtraccion tipoDocumentoEstado
-        -String? folio
+        -String folio
         -EstadoExtraccion folioEstado
-        -DateTime? fechaEmision
+        -DateTime fechaEmision
         -EstadoExtraccion fechaEmisionEstado
-        -String? emisorRut
+        -String emisorRut
         -EstadoExtraccion emisorRutEstado
-        -String? emisorRazonSocial
+        -String emisorRazonSocial
         -EstadoExtraccion emisorRazonSocialEstado
-        -String? receptorRut
+        -String receptorRut
         -EstadoExtraccion receptorRutEstado
-        -String? receptorNombre
+        -String receptorNombre
         -EstadoExtraccion receptorNombreEstado
-        -CondicionTributaria? condicionTributaria
+        -CondicionTributaria condicionTributaria
         -EstadoExtraccion condicionEstado
-        -Decimal? neto
+        -Decimal neto
         -EstadoExtraccion netoEstado
-        -Decimal? iva
+        -Decimal iva
         -EstadoExtraccion ivaEstado
-        -Decimal? exento
+        -Decimal exento
         -EstadoExtraccion exentoEstado
-        -Decimal? total
+        -Decimal total
         -EstadoExtraccion totalEstado
-        -String? medioPago
+        -String medioPago
         -EstadoExtraccion medioPagoEstado
-        -Json? metadata
-        -Json? errores
-        -Json? advertencias
+        -Json metadata
+        -Json errores
+        -Json advertencias
     }
     class DetalleExtraccion {
         -String idDetalle PK
         -String idResultado FK
         -Int numeroLinea
-        -String? descripcion
+        -String descripcion
         -EstadoExtraccion descripcionEstado
-        -Decimal? cantidad
+        -Decimal cantidad
         -EstadoExtraccion cantidadEstado
-        -String? unidad
+        -String unidad
         -EstadoExtraccion unidadEstado
-        -Decimal? precioUnitario
+        -Decimal precioUnitario
         -EstadoExtraccion precioUnitarioEstado
-        -Decimal? descuentoPorcentaje
+        -Decimal descuentoPorcentaje
         -EstadoExtraccion descuentoPorcentajeEstado
-        -Decimal? descuentoMonto
+        -Decimal descuentoMonto
         -EstadoExtraccion descuentoMontoEstado
-        -Decimal? recargoPorcentaje
+        -Decimal recargoPorcentaje
         -EstadoExtraccion recargoPorcentajeEstado
-        -Decimal? recargoMonto
+        -Decimal recargoMonto
         -EstadoExtraccion recargoMontoEstado
-        -Decimal? totalLinea
+        -Decimal totalLinea
         -EstadoExtraccion totalLineaEstado
-        -Json? metadata
+        -Json metadata
     }
     class AjusteGlobalExtraccion {
         -String idAjuste PK
@@ -252,9 +252,9 @@
         -Int numeroAjuste
         -TipoAjuste tipo
         -ModalidadAjuste modalidad
-        -Decimal? valor
+        -Decimal valor
         -EstadoExtraccion valorEstado
-        -String? descripcion
+        -String descripcion
         -EstadoExtraccion descripcionEstado
     }
     class RevisionDocumento {
@@ -263,38 +263,38 @@
         -String idResultado FK
         -String revisadoPorId FK
         -EstadoRevision estado
-        -String? estadoPago
-        -String? observacion
-        -String? tipoDocumento
-        -String? folio
-        -DateTime? fechaEmision
-        -String? emisorRut
-        -String? emisorRazonSocial
-        -String? receptorRut
-        -String? receptorNombre
-        -CondicionTributaria? condicionTributaria
-        -Decimal? neto
-        -Decimal? iva
-        -Decimal? exento
-        -Decimal? total
-        -String? medioPago
+        -String estadoPago
+        -String observacion
+        -String tipoDocumento
+        -String folio
+        -DateTime fechaEmision
+        -String emisorRut
+        -String emisorRazonSocial
+        -String receptorRut
+        -String receptorNombre
+        -CondicionTributaria condicionTributaria
+        -Decimal neto
+        -Decimal iva
+        -Decimal exento
+        -Decimal total
+        -String medioPago
         -DateTime createdAt
-        -DateTime? confirmedAt
+        -DateTime confirmedAt
     }
     class DetalleRevision {
         -String idDetalle PK
         -String idRevision FK
-        -String? idDetalleExtraccion FK
+        -String idDetalleExtraccion FK
         -Int numeroLinea
-        -String? descripcion
-        -Decimal? cantidad
-        -String? unidad
-        -Decimal? precioUnitario
-        -Decimal? descuentoPorcentaje
-        -Decimal? descuentoMonto
-        -Decimal? recargoPorcentaje
-        -Decimal? recargoMonto
-        -Decimal? totalLinea
+        -String descripcion
+        -Decimal cantidad
+        -String unidad
+        -Decimal precioUnitario
+        -Decimal descuentoPorcentaje
+        -Decimal descuentoMonto
+        -Decimal recargoPorcentaje
+        -Decimal recargoMonto
+        -Decimal totalLinea
     }
     class AjusteGlobalRevision {
         -String idAjuste PK
@@ -302,8 +302,8 @@
         -Int numeroAjuste
         -TipoAjuste tipo
         -ModalidadAjuste modalidad
-        -Decimal? valor
-        -String? descripcion
+        -Decimal valor
+        -String descripcion
     }
     class ConversacionChat {
         -String idConversacion PK
@@ -319,7 +319,7 @@
         -String idConversacion FK
         -RolMensajeChat rol
         -String contenido
-        -String? sqlGenerado
+        -String sqlGenerado
         -DateTime createdAt
     }
     class DashboardWidget {

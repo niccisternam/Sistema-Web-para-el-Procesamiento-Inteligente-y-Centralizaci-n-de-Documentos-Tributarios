@@ -132,7 +132,7 @@ export async function ejecutarMetrica(
           SELECT 'GLOBAL', a."tipo"::text, a."valor"
           ${base(idEmpresa, idNotebook, filtros, ajusteJoin)}
         ) movimientos
-        WHERE valor IS NOT NULL
+        WHERE valor IS NOT NULL AND valor <> 0
         GROUP BY origen, tipo
         ORDER BY origen, tipo
       `;

@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /**
  * Esquema de validación para la nueva contraseña tras recuperación:
- * - Entre 12 y 200 caracteres
+ * - Entre 8 y 16 caracteres
  * - Al menos una letra minúscula
  * - Al menos una letra mayúscula
  * - Al menos un número
@@ -13,8 +13,8 @@ export const resetPasswordFieldsSchema = z
   .object({
     nuevaPassword: z
       .string()
-      .min(12, "La contraseña debe tener al menos 12 caracteres.")
-      .max(200, "La contraseña no puede superar los 200 caracteres.")
+      .min(8, "La contraseña debe tener al menos 8 caracteres.")
+      .max(16, "La contraseña no puede superar los 16 caracteres.")
       .regex(/[a-z]/, "Debe incluir al menos una letra minúscula.")
       .regex(/[A-Z]/, "Debe incluir al menos una letra mayúscula.")
       .regex(/\d/, "Debe incluir al menos un número.")
@@ -32,7 +32,7 @@ export type ResetPasswordFieldsFormData = z.infer<typeof resetPasswordFieldsSche
  * Comprobación de requisitos individuales para la lista visual de condiciones
  */
 export function checkResetPasswordRequirements(password: string, confirmPassword?: string) {
-  const hasMinLength = password.length >= 12 && password.length <= 200;
+  const hasValidLength = password.length >= 8 && password.length <= 16;
   const hasLower = /[a-z]/.test(password);
   const hasUpper = /[A-Z]/.test(password);
   const hasNumber = /\d/.test(password);
@@ -40,7 +40,7 @@ export function checkResetPasswordRequirements(password: string, confirmPassword
   const passwordsMatch = typeof confirmPassword === "string" && confirmPassword.length > 0 && password === confirmPassword;
 
   const isValid =
-    hasMinLength &&
+    hasValidLength &&
     hasLower &&
     hasUpper &&
     hasNumber &&
@@ -48,7 +48,7 @@ export function checkResetPasswordRequirements(password: string, confirmPassword
     (confirmPassword !== undefined ? passwordsMatch : true);
 
   return {
-    hasMinLength,
+    hasValidLength,
     hasLower,
     hasUpper,
     hasNumber,

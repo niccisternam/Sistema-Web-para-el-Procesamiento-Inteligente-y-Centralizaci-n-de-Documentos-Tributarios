@@ -6,8 +6,8 @@ const resetPasswordFieldsSchema = z
   .object({
     nuevaPassword: z
       .string()
-      .min(12, "La contraseña debe tener al menos 12 caracteres.")
-      .max(200, "La contraseña no puede superar los 200 caracteres.")
+      .min(8, "La contraseña debe tener al menos 8 caracteres.")
+      .max(16, "La contraseña no puede superar los 16 caracteres.")
       .regex(/[a-z]/, "Debe incluir al menos una letra minúscula.")
       .regex(/[A-Z]/, "Debe incluir al menos una letra mayúscula.")
       .regex(/\d/, "Debe incluir al menos un número.")
@@ -19,7 +19,7 @@ const resetPasswordFieldsSchema = z
     path: ["confirmarPassword"],
   });
 
-test("resetPasswordFieldsSchema: debe fallar si tiene menos de 12 o más de 200 caracteres", () => {
+test("resetPasswordFieldsSchema: debe fallar si tiene menos de 8 o más de 16 caracteres", () => {
   assert.equal(
     resetPasswordFieldsSchema.safeParse({
       nuevaPassword: "Pass1!",
@@ -28,13 +28,30 @@ test("resetPasswordFieldsSchema: debe fallar si tiene menos de 12 o más de 200 
     false
   );
 
-  const masDe200 = "P@ss1" + "a".repeat(200);
+  const masDe16 = "P@ss1" + "a".repeat(20);
   assert.equal(
     resetPasswordFieldsSchema.safeParse({
-      nuevaPassword: masDe200,
-      confirmarPassword: masDe200,
+      nuevaPassword: masDe16,
+      confirmarPassword: masDe16,
     }).success,
     false
+  );
+});
+
+test("resetPasswordFieldsSchema: debe aceptar los límites de 8 y 16 caracteres", () => {
+  assert.equal(
+    resetPasswordFieldsSchema.safeParse({
+      nuevaPassword: "Clave1!A",
+      confirmarPassword: "Clave1!A",
+    }).success,
+    true
+  );
+  assert.equal(
+    resetPasswordFieldsSchema.safeParse({
+      nuevaPassword: "Capstone2026!#AB",
+      confirmarPassword: "Capstone2026!#AB",
+    }).success,
+    true
   );
 });
 
@@ -55,22 +72,22 @@ test("resetPasswordFieldsSchema: debe fallar si falta mayúscula, minúscula, n�
   );
   assert.equal(
     resetPasswordFieldsSchema.safeParse({
-      nuevaPassword: "PasswordSinNumero!",
-      confirmarPassword: "PasswordSinNumero!",
+      nuevaPassword: "PasswordSinNum!",
+      confirmarPassword: "PasswordSinNum!",
     }).success,
     false
   );
   assert.equal(
     resetPasswordFieldsSchema.safeParse({
-      nuevaPassword: "PasswordSinSimbolo123",
-      confirmarPassword: "PasswordSinSimbolo123",
+      nuevaPassword: "PasswordSinSigno",
+      confirmarPassword: "PasswordSinSigno",
     }).success,
     false
   );
 });
 
 test("resetPasswordFieldsSchema: no debe aplicar trim a las contraseñas", () => {
-  const passConEspacios = "  P@ssw0rd123456  ";
+  const passConEspacios = " P@ssw0rd123! ";
   const result = resetPasswordFieldsSchema.safeParse({
     nuevaPassword: passConEspacios,
     confirmarPassword: passConEspacios,

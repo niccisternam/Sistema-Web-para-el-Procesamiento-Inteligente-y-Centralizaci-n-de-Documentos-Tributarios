@@ -70,7 +70,8 @@ describe("account requests", () => {
     const generated = new Set<string>();
     for (let sample = 0; sample < 100; sample += 1) {
       const password = generateTemporaryPassword();
-      expect(password.length).toBeGreaterThanOrEqual(12);
+      expect(password.length).toBeGreaterThanOrEqual(8);
+      expect(password.length).toBeLessThanOrEqual(16);
       expect(password).toMatch(/[a-z]/);
       expect(password).toMatch(/[A-Z]/);
       expect(password).toMatch(/\d/);

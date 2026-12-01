@@ -231,6 +231,7 @@ export function FirstAccessForm() {
           value={nuevaPassword}
           onChange={handleNuevaChange}
           disabled={isSubmitting}
+          maxLength={16}
           invalid={nuevaDirty && !!nuevaError}
           describedBy={nuevaPassErrorId}
         />
@@ -248,7 +249,7 @@ export function FirstAccessForm() {
             <p className="font-semibold text-slate-700">Requisitos de seguridad:</p>
             <RequirementList
               items={[
-                { label: "Mínimo 12 caracteres", met: requirements.hasMinLength },
+                { label: "Entre 8 y 16 caracteres", met: requirements.hasValidLength },
                 { label: "Una letra mayúscula", met: requirements.hasUpper },
                 { label: "Una letra minúscula", met: requirements.hasLower },
                 { label: "Un número", met: requirements.hasNumber },
@@ -268,6 +269,7 @@ export function FirstAccessForm() {
           value={confirmarPassword}
           onChange={handleConfirmChange}
           disabled={isSubmitting}
+          maxLength={16}
           invalid={confirmDirty && !!confirmError}
           describedBy={confirmPassErrorId}
         />

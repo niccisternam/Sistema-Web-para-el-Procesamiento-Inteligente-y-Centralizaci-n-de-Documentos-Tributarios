@@ -2,8 +2,8 @@ import { z } from "zod";
 
 /**
  * Requisitos de seguridad para la nueva contraseña definitiva:
- * - Mínimo 12 caracteres
- * - Máximo 200 caracteres
+ * - Mínimo 8 caracteres
+ * - Máximo 16 caracteres
  * - Al menos una minúscula
  * - Al menos una mayúscula
  * - Al menos un número
@@ -11,8 +11,8 @@ import { z } from "zod";
  */
 export const newPasswordSchema = z
   .string()
-  .min(12, "La contraseña debe tener al menos 12 caracteres.")
-  .max(200, "La contraseña no puede superar los 200 caracteres.")
+  .min(8, "La contraseña debe tener al menos 8 caracteres.")
+  .max(16, "La contraseña no puede superar los 16 caracteres.")
   .regex(/[a-z]/, "Debe incluir al menos una letra minúscula.")
   .regex(/[A-Z]/, "Debe incluir al menos una letra mayúscula.")
   .regex(/\d/, "Debe incluir al menos un número.")
@@ -40,13 +40,14 @@ export type ChangeTemporaryPasswordFormData = z.infer<
  */
 export function checkPasswordRequirements(password: string) {
   return {
-    hasMinLength: password.length >= 12,
+    hasValidLength: password.length >= 8 && password.length <= 16,
     hasLower: /[a-z]/.test(password),
     hasUpper: /[A-Z]/.test(password),
     hasNumber: /\d/.test(password),
     hasSymbol: /[^A-Za-z0-9]/.test(password),
     isValid:
-      password.length >= 12 &&
+      password.length >= 8 &&
+      password.length <= 16 &&
       /[a-z]/.test(password) &&
       /[A-Z]/.test(password) &&
       /\d/.test(password) &&

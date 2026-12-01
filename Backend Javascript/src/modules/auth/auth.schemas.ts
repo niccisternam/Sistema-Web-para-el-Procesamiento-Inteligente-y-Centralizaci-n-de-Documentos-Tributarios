@@ -14,8 +14,8 @@ const passwordFieldsSchema = z
   .object({
     nuevaPassword: z
       .string()
-      .min(12, "La contraseña debe tener al menos 12 caracteres")
-      .max(200)
+      .min(8, "La contraseña debe tener al menos 8 caracteres")
+      .max(16, "La contraseña no puede superar los 16 caracteres")
       .regex(/[a-z]/, "Debe incluir una minúscula")
       .regex(/[A-Z]/, "Debe incluir una mayúscula")
       .regex(/\d/, "Debe incluir un número")

@@ -32,7 +32,7 @@ export function MetricContent({
     case "compras_por_periodo":
       return (
         <Panel titulo={textos.mensual} descripcion="Evolución según fecha de emisión" className="border-blue-200 bg-[#f7f9fe] lg:col-span-12">
-          <TendenciaMensual filas={datos} rango={rango} />
+          <TendenciaMensual filas={datos} rango={rango} direccion={direccion} />
         </Panel>
       );
     case "compras_por_proveedor":

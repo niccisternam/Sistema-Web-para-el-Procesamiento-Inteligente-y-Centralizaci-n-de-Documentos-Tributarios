@@ -30,6 +30,7 @@ export function PasswordField({
   describedBy,
   autoComplete,
   readOnly,
+  maxLength,
 }: {
   id: string;
   label: string;
@@ -41,6 +42,7 @@ export function PasswordField({
   describedBy?: string;
   autoComplete?: string;
   readOnly?: boolean;
+  maxLength?: number;
 }) {
   const [visible, setVisible] = useState(false);
 
@@ -59,6 +61,7 @@ export function PasswordField({
           disabled={disabled}
           readOnly={readOnly}
           autoComplete={autoComplete}
+          maxLength={maxLength}
           aria-invalid={invalid}
           aria-describedby={invalid ? describedBy : undefined}
           className={`w-full rounded-md border bg-white px-3.5 py-2 pr-10 text-sm text-slate-900 placeholder:text-slate-400 shadow-xs focus:outline-hidden focus:ring-2 focus:ring-offset-1 ${

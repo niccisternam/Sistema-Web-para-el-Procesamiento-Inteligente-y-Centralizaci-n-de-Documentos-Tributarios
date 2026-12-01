@@ -53,7 +53,7 @@ El panel administrativo solo se muestra cuando existe un `accessToken` válido.
 Los mensajes se muestran debajo del campo cuando el usuario escribe un valor inválido; los campos vacíos no muestran advertencias iniciales.
 
 - Correo: obligatorio y formato válido.
-- Contraseñas: mínimo 8 caracteres, mayúscula, minúscula, número y símbolo.
+- Contraseñas: entre 8 y 16 caracteres, mayúscula, minúscula, número y símbolo.
 - Confirmación de contraseña: se valida junto con la contraseña enviada al backend.
 - RUT de empresa y usuario: caracteres válidos, formato automático `12.345.678-9` y máximo 13 caracteres.
 - Nombre y apellido: mínimo 2 caracteres y solo letras/espacios.

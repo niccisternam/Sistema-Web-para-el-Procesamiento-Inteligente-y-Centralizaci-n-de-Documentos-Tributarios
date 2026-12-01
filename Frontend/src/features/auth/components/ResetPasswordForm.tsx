@@ -326,6 +326,7 @@ export function ResetPasswordForm() {
           setFeedback(null);
         }}
         disabled={isSubmitting}
+        maxLength={16}
       />
 
       {/* Campo: Confirmar Contraseña */}
@@ -340,6 +341,7 @@ export function ResetPasswordForm() {
           setFeedback(null);
         }}
         disabled={isSubmitting}
+        maxLength={16}
       />
 
       {/* Checklist visual reactivo de condiciones */}
@@ -348,7 +350,7 @@ export function ResetPasswordForm() {
           <p className="font-semibold text-slate-800">Condiciones de la contraseña:</p>
           <RequirementList
             items={[
-              { label: "Entre 12 y 200 caracteres", met: requirements.hasMinLength },
+              { label: "Entre 8 y 16 caracteres", met: requirements.hasValidLength },
               { label: "Al menos una letra mayúscula", met: requirements.hasUpper },
               { label: "Al menos una letra minúscula", met: requirements.hasLower },
               { label: "Al menos un número", met: requirements.hasNumber },

@@ -4,8 +4,8 @@ import { z } from "zod";
 
 const newPasswordSchema = z
   .string()
-  .min(12, "La contraseña debe tener al menos 12 caracteres.")
-  .max(200, "La contraseña no puede superar los 200 caracteres.")
+  .min(8, "La contraseña debe tener al menos 8 caracteres.")
+  .max(16, "La contraseña no puede superar los 16 caracteres.")
   .regex(/[a-z]/, "Debe incluir al menos una letra minúscula.")
   .regex(/[A-Z]/, "Debe incluir al menos una letra mayúscula.")
   .regex(/\d/, "Debe incluir al menos un número.")
@@ -21,8 +21,17 @@ const changeTemporaryPasswordFormSchema = z
     path: ["confirmarPassword"],
   });
 
-test("newPasswordSchema: debe fallar si tiene menos de 12 caracteres", () => {
+test("newPasswordSchema: debe fallar si tiene menos de 8 o más de 16 caracteres", () => {
   assert.equal(newPasswordSchema.safeParse("Clave1!").success, false);
+  assert.equal(
+    newPasswordSchema.safeParse("Capstone2026!#ABC").success,
+    false
+  );
+});
+
+test("newPasswordSchema: debe aceptar los límites de 8 y 16 caracteres", () => {
+  assert.equal(newPasswordSchema.safeParse("Clave1!A").success, true);
+  assert.equal(newPasswordSchema.safeParse("Capstone2026!#AB").success, true);
 });
 
 test("newPasswordSchema: debe fallar si falta mayúscula, minúscula, número o símbolo", () => {
@@ -36,15 +45,15 @@ test("newPasswordSchema: debe fallar si falta mayúscula, minúscula, número o 
   assert.equal(newPasswordSchema.safeParse("PasswordCon1234").success, false);
 });
 
-test("newPasswordSchema: acepta contraseña robusta de 12 o más caracteres", () => {
-  const result = newPasswordSchema.safeParse("Capstone2026!#Segura");
+test("newPasswordSchema: acepta contraseña robusta de 8 a 16 caracteres", () => {
+  const result = newPasswordSchema.safeParse("Capstone2026!#AB");
   assert.equal(result.success, true);
 });
 
 test("changeTemporaryPasswordFormSchema: falla si las contraseñas no coinciden", () => {
   const result = changeTemporaryPasswordFormSchema.safeParse({
-    nuevaPassword: "Capstone2026!#Segura",
-    confirmarPassword: "Capstone2026!#Distinta",
+    nuevaPassword: "Capstone2026!#AB",
+    confirmarPassword: "Capstone2026!#AC",
   });
   assert.equal(result.success, false);
   if (!result.success) {
@@ -54,8 +63,8 @@ test("changeTemporaryPasswordFormSchema: falla si las contraseñas no coinciden"
 
 test("changeTemporaryPasswordFormSchema: pasa con contraseñas coincidentes y robustas", () => {
   const result = changeTemporaryPasswordFormSchema.safeParse({
-    nuevaPassword: "Capstone2026!#Segura",
-    confirmarPassword: "Capstone2026!#Segura",
+    nuevaPassword: "Capstone2026!#AB",
+    confirmarPassword: "Capstone2026!#AB",
   });
   assert.equal(result.success, true);
 });
