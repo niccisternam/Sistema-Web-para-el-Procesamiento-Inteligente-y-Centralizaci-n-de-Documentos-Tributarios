@@ -14,10 +14,8 @@ COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build
 
-FROM node:24-bookworm-slim AS production-deps
-WORKDIR /app
-COPY package.json package-lock.json ./
-RUN npm ci --omit=dev --no-audit --no-fund
+FROM deps AS production-deps
+RUN npm prune --omit=dev
 
 FROM node:24-bookworm-slim AS runtime
 WORKDIR /app

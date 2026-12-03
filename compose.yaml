@@ -9,7 +9,7 @@ services:
 
   backend:
     build:
-      context: ./Backend Javascript
+      context: ./Backend
       target: runtime
     env_file:
       - .env
