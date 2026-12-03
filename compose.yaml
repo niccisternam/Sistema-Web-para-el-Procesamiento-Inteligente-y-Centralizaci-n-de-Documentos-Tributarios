@@ -1,12 +1,4 @@
 services:
-  migrate:
-    build:
-      context: ./Backend
-      target: migrate
-    env_file:
-      - .env
-    restart: "no"
-
   backend:
     build:
       context: ./Backend
@@ -19,9 +11,6 @@ services:
       - "3000:3000"
     volumes:
       - ${DOCUMENTS_HOST_PATH:-./data/documents}:/app/storage/documents
-    depends_on:
-      migrate:
-        condition: service_completed_successfully
     restart: unless-stopped
 
   frontend:
