@@ -71,6 +71,8 @@ export class DocumentProcessor {
       await this.prisma.intentoProcesamiento.update({
         where: { idIntento: attempt.idIntento },
         data: {
+          // Cierra el intento exitoso para medir el tiempo de extracción (meta ≤ 20 s).
+          finAt: this.now(),
           validacionPdf: {
             contieneTexto: true,
             paginas: extracted.validation.pages,
