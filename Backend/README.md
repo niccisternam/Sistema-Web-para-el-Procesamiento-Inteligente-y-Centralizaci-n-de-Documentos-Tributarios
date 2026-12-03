@@ -41,7 +41,7 @@ npm run test:db
 
 ## Prisma y Supabase
 
-El esquema canónico está en `prisma/schema.prisma` y las migraciones reproducibles en `prisma/migrations`. `DATABASE_URL` se usa durante la ejecución del backend y `DIRECT_URL` para comandos de migración.
+El esquema canónico está en `prisma/schema.prisma` y las migraciones reproducibles en `prisma/migrations`. `DATABASE_URL` se usa durante la ejecución del backend y `DIRECT_URL` para los comandos de migración.
 
 ```powershell
 npm run prisma:generate

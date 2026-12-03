@@ -1,0 +1,37 @@
+services:
+  migrate:
+    build:
+      context: ./Backend Javascript
+      target: migrate
+    env_file:
+      - .env
+    restart: "no"
+
+  backend:
+    build:
+      context: ./Backend Javascript
+      target: runtime
+    env_file:
+      - .env
+    environment:
+      DOCUMENT_STORAGE_PATH: /app/storage/documents
+    ports:
+      - "3000:3000"
+    volumes:
+      - ${DOCUMENTS_HOST_PATH:-./data/documents}:/app/storage/documents
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./Frontend
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL}
+    ports:
+      - "5173:5173"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

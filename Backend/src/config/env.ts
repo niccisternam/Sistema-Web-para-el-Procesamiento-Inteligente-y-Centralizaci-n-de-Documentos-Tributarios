@@ -15,7 +15,6 @@ const schema = z.object({
   // Necesario para que el rate limit por IP use la IP real del cliente.
   TRUST_PROXY: z.coerce.number().int().min(0).optional(),
   DATABASE_URL: z.string().url(),
-  FASTAPI_BASE_URL: z.string().url(),
   JWT_SECRET: z.string().min(16),
   JWT_ACCESS_TTL: z.string().default("15m"),
   SESSION_IDLE_TIMEOUT_MINUTES: z.coerce.number().int().positive().default(30),

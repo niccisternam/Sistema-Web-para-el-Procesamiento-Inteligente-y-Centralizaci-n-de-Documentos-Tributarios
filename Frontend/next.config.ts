@@ -3,6 +3,7 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  output: "standalone",
   // Fija la raíz del workspace en esta carpeta para que Next no la infiera
   // desde lockfiles presentes en directorios superiores (raíz del monorepo).
   turbopack: {
