@@ -1,7 +1,7 @@
 services:
   migrate:
     build:
-      context: ./Backend Javascript
+      context: ./Backend
       target: migrate
     env_file:
       - .env
